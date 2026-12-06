@@ -1,0 +1,27 @@
+{
+  "name": "slf-guardian-plugins",
+  "owner": {
+    "name": "SLF Guardian",
+    "email": "team@slfguardian.com"
+  },
+  "metadata": {
+    "description": "Pre-action security checks for coding agents: packages, commands, generated code, untrusted content and domains.",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "slf-guardian",
+      "source": "./plugins/slf-guardian",
+      "description": "Connects the SLF Guardian MCP and teaches the agent when to call it before installing a dependency, running a risky command, delivering code, following untrusted instructions or opening a link.",
+      "version": "1.0.0",
+      "author": {
+        "name": "SLF Guardian",
+        "email": "team@slfguardian.com"
+      },
+      "homepage": "https://slfguardian.com",
+      "repository": "https://github.com/slfguardian/slf-guardian-plugins",
+      "license": "MIT",
+      "keywords": ["security", "supply-chain", "packages", "mcp", "x402"]
+    }
+  ]
+}

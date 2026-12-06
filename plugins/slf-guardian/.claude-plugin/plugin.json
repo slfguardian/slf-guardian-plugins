@@ -1,0 +1,13 @@
+{
+  "name": "slf-guardian",
+  "description": "Pre-action security checks before a coding agent installs, runs, ships or trusts something.",
+  "version": "1.0.0",
+  "author": {
+    "name": "SLF Guardian",
+    "email": "team@slfguardian.com"
+  },
+  "homepage": "https://slfguardian.com",
+  "repository": "https://github.com/slfguardian/slf-guardian-plugins",
+  "license": "MIT",
+  "keywords": ["security", "supply-chain", "packages", "mcp"]
+}

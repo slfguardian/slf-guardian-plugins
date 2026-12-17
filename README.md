@@ -23,8 +23,7 @@ curl -X POST https://slfguardian.com/v1/keys
 
 That returns a `slf_live_...` key with 500 free checks per month. Put it in
 `SLF_API_KEY` in your environment if you want it attached to the connection, or
-call the server without a key and read the 402 payment terms instead. After the
-free checks, each call is paid in USDC on Base via x402: 0.005 to 0.05 USDC per
+call the server without a key and read the 402 payment terms instead. For higher monthly volume with an API key, card plans via [Polar](https://polar.sh) are **Starter** ($9/month, 2,000 checks — [subscribe](https://buy.polar.sh/polar_cl_HrAM4nYxKI1GIO4cCxioS6yPQVaPfHAQ2UNGB4P5xaC)) and **Team** ($19/month, 10,000 checks — [subscribe](https://buy.polar.sh/polar_cl_nvGicOsZUjkHvuWJ5ZRe5IHUa8XXsosIMmpL713ZAEc)); one key and monthly check pool work across both the MCP server / Security API and [Package Guard](https://slfguardian.com/package-guard). Without a key, each call is paid in USDC on Base via x402: 0.005 to 0.05 USDC per
 tool (check_package 0.005; check_prompt, check_command and check_domain 0.01;
 scan_site 0.02; audit_code 0.05). Failed calls
 are not billed. The plugin never signs payments by itself.

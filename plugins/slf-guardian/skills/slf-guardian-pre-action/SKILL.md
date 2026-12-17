@@ -28,7 +28,7 @@ Do not call tools on every trivial action. Choose the check that matches the con
 
 ## Cost and limits
 
-- A key starts with **50 free calls**: `curl -X POST https://slfguardian.com/v1/keys` with an empty body returns a `slf_live_...` key bound to your IP. No signup, no email. Three keys per IP per day.
+- A key includes **500 free checks per month**: `curl -X POST https://slfguardian.com/v1/keys` with an empty body returns a `slf_live_...` key bound to your IP. No signup, no email.
 - After those credits, calls are paid per call in USDC on Base via x402: **0.01 to 0.10 USD depending on the tool** (`check_package` 0.02, `audit_code` 0.05, `scan_site` 0.10). Without a key or credits the server answers HTTP 402 with the payment terms. Failed calls are not billed.
 - 20 calls per minute per key.
 - This plugin does **not** enable automatic payment. If a call returns 402, stop and ask the user; do not sign or send payments on your own.

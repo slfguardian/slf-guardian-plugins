@@ -21,11 +21,12 @@ adds a skill that tells the agent when each tool is worth calling.
 curl -X POST https://slfguardian.com/v1/keys
 ```
 
-That returns a `slf_live_...` key bound to your IP with 50 free calls. Put it in
+That returns a `slf_live_...` key with 500 free checks per month. Put it in
 `SLF_API_KEY` in your environment if you want it attached to the connection, or
 call the server without a key and read the 402 payment terms instead. After the
-free calls, each call is paid in USDC on Base via x402: 0.01 to 0.10 USD per
-tool (`check_package` 0.02, `audit_code` 0.05, `scan_site` 0.10). Failed calls
+free checks, each call is paid in USDC on Base via x402: 0.005 to 0.05 USDC per
+tool (check_package 0.005; check_prompt, check_command and check_domain 0.01;
+scan_site 0.02; audit_code 0.05). Failed calls
 are not billed. The plugin never signs payments by itself.
 
 ## Tools

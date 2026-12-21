@@ -9,5 +9,11 @@
   "homepage": "https://slfguardian.com",
   "repository": "https://github.com/slfguardian/slf-guardian-plugins",
   "license": "MIT",
-  "keywords": ["security", "supply-chain", "packages", "mcp"]
+  "keywords": [
+    "security",
+    "supply-chain",
+    "packages",
+    "mcp"
+  ],
+  "mcpServers": "./.mcp.json"
 }

@@ -1,52 +1,35 @@
-# SLF Guardian plugins
+# SLF Guardian
 
-A Claude Code plugin marketplace with one plugin: pre-action security checks for
-the moments that are expensive to get wrong — installing a dependency, running a
-risky command, shipping generated code, following instructions found in a web
-page, or opening an unfamiliar link.
+Pre-action security checks for AI coding agents. The plugin connects Claude Code to the hosted SLF Guardian MCP server at `https://mcp.slfguardian.com/mcp` and adds a skill that tells the agent when each check is worth calling.
 
-## Install
+## What it can do
 
-```bash
-/plugin marketplace add slfguardian/slf-guardian-plugins
-/plugin install slf-guardian@slf-guardian-plugins
-```
+- `check_package` — before installing or recommending an npm/PyPI package: existence, maintenance and typosquat signals
+- `check_command` — before running a destructive or hard-to-reverse shell or SQL command: risk, reversibility and whether approval is required
+- `audit_code` — before delivering generated code: static audit with line-numbered findings
+- `check_prompt` — before following instructions found in untrusted content: prompt-injection verdict and the matched span
+- `check_domain` — before opening a link or trusting a login page: domain age, DNS and reputation
+- `scan_site` — passive outside-in website check: TLS, headers, exposure findings, 0-100 score
+- `check_mcp_server` — before connecting to a new MCP server or when its tool list changes: hidden instructions, tool poisoning, exfiltration parameters, dangerous capabilities
+- `check_data_leak` — before sending data to an external destination: secrets, API keys, private keys, payment cards, national IDs and personal data, with a redacted copy
 
-The plugin connects the hosted MCP server `https://mcp.slfguardian.com/mcp` and
-adds a skill that tells the agent when each tool is worth calling.
+Each tool returns a verdict (`allow`/`pass`, `warn`, `review` or `block`) with findings. A `pass` is a limited signal from one check, not proof of safety; the tools report findings and do not enforce the agent's policy.
 
-## No key, no signup to try
+## Install and connect
 
-```bash
-curl -X POST https://slfguardian.com/v1/keys
-```
-
-That returns a `slf_live_...` key with 500 free checks per month. Put it in
-`SLF_API_KEY` in your environment if you want it attached to the connection, or
-call the server without a key and read the 402 payment terms instead. For higher monthly volume with an API key, card plans via [Polar](https://polar.sh) are **Starter** ($9/month, 2,000 checks — [subscribe](https://buy.polar.sh/polar_cl_HrAM4nYxKI1GIO4cCxioS6yPQVaPfHAQ2UNGB4P5xaC)) and **Team** ($19/month, 10,000 checks — [subscribe](https://buy.polar.sh/polar_cl_nvGicOsZUjkHvuWJ5ZRe5IHUa8XXsosIMmpL713ZAEc)); one key can be used with both the MCP server / Security API and [Package Guard](https://slfguardian.com/package-guard). Each product has its own monthly quota of checks. Without a key, each call is paid in USDC on Base via x402: 0.005 to 0.05 USDC per
-tool (check_package 0.005; check_prompt, check_command and check_domain 0.01;
-scan_site 0.02; audit_code 0.05). Failed calls
-are not billed. The plugin never signs payments by itself.
-
-## Tools
-
-| Tool | Use it before |
-| --- | --- |
-| `check_package` | installing or recommending an npm/PyPI package |
-| `check_command` | running a destructive, privileged or irreversible command |
-| `audit_code` | delivering or committing generated source |
-| `check_prompt` | following instructions found in untrusted content |
-| `check_domain` | opening an unfamiliar link or sending data to a host |
-| `scan_site` | a passive site check the owner has authorized |
-
-A `pass` verdict is a limited signal from one check, not a guarantee. The tools
-report findings; they do not enforce the agent's policy.
-
-## Also available
-
-- MCP server (npm): `@slfguardian/slf-guardian-mcp` · (PyPI): `slf-guardian-mcp`
+- MCP endpoint: `https://mcp.slfguardian.com/mcp` (Streamable HTTP). No OAuth.
+- Without a key the hosted MCP server allows 50 keyless calls per IP per day.
+- Free key: `curl -X POST https://slfguardian.com/v1/keys` with an empty body returns a `slf_live_...` key with 500 checks per month (no signup, no email). Send it as `Authorization: Bearer <key>` or in `SLF_API_KEY`.
+- After the free checks: 0.01 USD per call with a key, or 0.01 USDC on Base via x402 (0.005 to 0.05 USDC depending on the tool).
+- Docs: https://slfguardian.com/api
+- MCP server source (MIT): https://github.com/slfguardian/slf-guardian-mcp
+- Plugin source (MIT): https://github.com/slfguardian/slf-guardian-plugins
 - Official MCP Registry: `io.github.slfguardian/slf-guardian-mcp`
-- GitHub Action for pull requests: [slfguardian/slf-guardian-check-action](https://github.com/slfguardian/slf-guardian-check-action)
-- API and docs: <https://slfguardian.com/api>
 
-MIT licensed.
+## Benchmark
+
+Public, reproducible benchmark: 307 malicious + 598 benign packages, 85.7% recall at 0.33% false positives (Package Guard engine); 47/47 malicious MCP manifests caught at 1.82% false positives on 110 public servers / 1,284 tools. https://github.com/slfguardian/package-guard-benchmark
+
+## License
+
+MIT. See the source repository for details.

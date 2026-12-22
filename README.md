@@ -1,6 +1,6 @@
 # SLF Guardian
 
-Pre-action security checks for AI coding agents. The plugin connects Claude Code to the hosted SLF Guardian MCP server at `https://mcp.slfguardian.com/mcp` and adds a skill that tells the agent when each check is worth calling.
+Pre-action security checks for AI coding agents. The plugin connects Claude Code to the hosted SLF Guardian MCP server at `https://mcp.slfguardian.com/mcp`, adds a skill that tells the agent when each check is worth calling, and ships a `PreToolUse` hook that runs the check before package installs and shell commands execute.
 
 ## What it can do
 
@@ -14,6 +14,18 @@ Pre-action security checks for AI coding agents. The plugin connects Claude Code
 - `check_data_leak` — before sending data to an external destination: secrets, API keys, private keys, payment cards, national IDs and personal data, with a redacted copy
 
 Each tool returns a verdict (`allow`/`pass`, `warn`, `review` or `block`) with findings. A `pass` is a limited signal from one check, not proof of safety; the tools report findings and do not enforce the agent's policy.
+
+## Hook (enforced checks)
+
+The plugin ships `hooks/hooks.json` (`PreToolUse` for `Bash` and `Write|Edit`, command `npx -y @slfguardian/slf-guardian-mcp@2.2.7 hook claude`, timeout 15 s). Installing the plugin turns it on:
+
+- package install commands (`npm|pnpm|yarn|bun add/install`, `pip|pip3|uv pip|poetry add|pipx install`) -> `check_package` for every named package: `block` denies, `review` asks, `warn`/`pass` allows
+- other shell commands -> `check_command`: `block` denies; `review`, an irreversible command, a high/critical finding or `needs_human_approval` asks
+- `Write`/`Edit` content -> `audit_code` only when `SLF_HOOK_CODE=1`: `block` asks
+- network error, timeout (8 s), 402, 429 or no verdict -> allow plus one warning on stderr; `SLF_HOOK_DISABLE=1` bypasses it
+- without `SLF_API_KEY` the hook creates one free no-signup key on first use (500 checks/month) and caches it in `~/.slf-guardian/hook-key.json` (0600)
+
+The hook needs `@slfguardian/slf-guardian-mcp@2.2.7` on npm; until that version is published to npm the command exits non-zero (not 2) and Claude Code fails open. Configs for Cursor and Windsurf/Devin, and the full rule text, are in the [slf-guardian-mcp README](https://github.com/slfguardian/slf-guardian-mcp#enforce-it-with-a-hook-recommended).
 
 ## Install and connect
 

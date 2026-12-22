@@ -30,7 +30,7 @@ The hook needs `@slfguardian/slf-guardian-mcp@2.2.7` on npm; until that version 
 ## Install and connect
 
 - MCP endpoint: `https://mcp.slfguardian.com/mcp` (Streamable HTTP). No OAuth.
-- Without a key the hosted MCP server allows 50 keyless calls per IP per day.
+- Without a key, MCP clients that send `MCP-Protocol-Version` or `MCP-Session-Id` (or `X-SLF-Trial: 1`) get 50 keyless `tools/call` checks per IP per day on the hosted MCP endpoint, inside a shared cap of 400 per day and 40 per minute; other keyless `tools/call` requests, and calls after any limit, get HTTP 402 with the x402 payment terms. Free key (500 checks per month, no signup): `POST https://slfguardian.com/v1/keys`.
 - Free key: `curl -X POST https://slfguardian.com/v1/keys` with an empty body returns a `slf_live_...` key with 500 checks per month (no signup, no email). Send it as `Authorization: Bearer <key>` or in `SLF_API_KEY`.
 - After the free checks: 0.01 USD per call with a key, or 0.01 USDC on Base via x402 (0.005 to 0.05 USDC depending on the tool).
 - Docs: https://slfguardian.com/api

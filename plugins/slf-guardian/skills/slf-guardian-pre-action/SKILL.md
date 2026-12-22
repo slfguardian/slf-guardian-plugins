@@ -31,7 +31,7 @@ Do not call tools on every trivial action. Choose the check that matches the con
 ## Cost and limits
 
 - A key includes **500 free checks per month**: `curl -X POST https://slfguardian.com/v1/keys` with an empty body returns a `slf_live_...` key bound to your IP. No signup, no email.
-- Without a key, the hosted MCP server allows **50 keyless calls per IP per day**.
+- Without a key, MCP clients that send `MCP-Protocol-Version` or `MCP-Session-Id` (or `X-SLF-Trial: 1`) get 50 keyless `tools/call` checks per IP per day on the hosted MCP endpoint, inside a shared cap of 400 per day and 40 per minute; other keyless `tools/call` requests, and calls after any limit, get HTTP 402 with the x402 payment terms. Free key (500 checks per month, no signup): `POST https://slfguardian.com/v1/keys`.
 - After the free checks, calls cost **0.01 USD per call** with a key, or 0.01 USDC on Base via x402; x402 prices range from 0.005 to 0.05 USDC depending on the tool. Without a key or credits the server answers HTTP 402 with the payment terms. Failed calls are not billed.
 - 20 calls per minute per key.
 - This plugin does **not** enable automatic payment. If a call returns 402, stop and ask the user; do not sign or send payments on your own.
